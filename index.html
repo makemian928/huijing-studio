@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121418">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="在绘境里，为互动故事选择场景、安排对白与状态栏。试着改变一个细节，再回到上一版。">
+<title>绘境 · 互动叙事工作台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317171a'/%3E%3Cpath fill='%23ffcf8b' d='M16 2Q17 15 30 16Q17 17 16 30Q15 17 2 16Q15 15 16 2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 40 40" width="35" height="35" fill="none" aria-hidden="true"><g stroke="#efcc90" stroke-width="1.6" stroke-linejoin="round"><path d="M5 30V15a15 15 0 0 1 30 0v15L20 38Z" transform="translate(0 1)"/><path d="M5 23q9 1 15 8 6-7 15-8M5 28l15 8 15-8M20 30v7"/></g><path fill="#efcc90" d="M20 5Q21 15 30 17Q21 18 20 26Q19 18 10 17Q19 15 20 5"/></svg><b>绘境</b></div>
+  <i class="divider"></i>
+  <button id="works" title="切换示例作品"><span id="current"></span><i data-i="down"></i></button>
+  <button id="load" class="soft" title="导入作品 JSON"><i data-i="file"></i><span>导入 JSON</span></button>
+  <div class="fill"></div>
+  <button id="undo" title="撤回修改 (⌘/Ctrl Z)" aria-label="撤回"><i data-i="undo"></i></button>
+  <button id="redo" title="重做 (⌘/Ctrl Shift Z)" aria-label="重做"><i data-i="redo"></i></button>
+  <button id="history" title="版本记录" aria-label="版本记录"><i data-i="clock"></i><span>版本记录</span></button>
+  <i class="divider"></i>
+  <button id="save" class="gold" title="导出作品"><i data-i="save"></i><span>导出</span></button>
+</header>
+<main>
+<section class="canvas">
+  <div class="bar">
+    <div class="group"><button id="play" title="沉浸试玩"><i data-i="play"></i>试玩</button><button id="before" title="切换到上一次编辑前的画面"><i data-i="compare"></i><span>对比</span></button></div>
+    <div class="segment"><button id="desktop" title="适应画布" aria-label="适应画布" aria-pressed="true"><i data-i="screen"></i><span>桌面</span></button><button id="phone" title="390 × 844" aria-label="手机 390 × 844" aria-pressed="false"><i data-i="phone"></i><span>手机</span></button></div>
+    <div class="group"><span id="size"></span><button id="expand" title="放大画布" aria-label="放大画布"><i data-i="expand"></i></button></div>
+  </div>
+  <div id="viewport"><div id="frame"><div id="view" class="view">
+    <div id="stage">
+    <img id="art" alt="" draggable="false"><div class="shade"></div><div id="ornament"></div>
+    <div id="storyhead"></div>
+    <div id="meters"></div>
+    <div id="conversation">
+      <div class="box">
+        <div class="speakerline">
+          <b id="who"></b><span id="role"></span><div class="hair"></div>
+          <button id="storylog" aria-label="对白记录" title="对白记录"><i data-i="book"></i></button>
+          <button id="hide" aria-label="只看插画" title="只看插画"><i data-i="eye"></i></button>
+        </div>
+        <div id="speech" aria-live="polite"></div>
+        <div id="choices"></div>
+      </div>
+    </div>
+    <button id="reveal" hidden><i data-i="eye"></i>恢复界面</button>
+    <button id="exitplay" hidden><i data-i="close"></i>退出试玩</button>
+    </div>
+  </div></div></div>
+  <div id="switchback" hidden>正在查看修改前的画面 <button id="return">回到当前</button></div>
+</section>
+<aside id="panel">
+  <div class="panelhead"><h1><i data-i="spark"></i>设计助手</h1><button id="info" class="muted" title="本地规则说明">本地规则 <i data-i="help"></i></button><button id="fold" aria-label="收起编辑器"><i data-i="down"></i></button></div>
+  <div id="scrollpane">
+    <div id="design">
+      <p id="analysis"></p>
+      <div class="label"><h2>视觉主题</h2><button id="pickart" title="仅在本机预览"><i data-i="image"></i>自选场景</button><input type="file" accept="image/png,image/jpeg,image/webp" id="artfile" hidden></div>
+      <div class="themes" id="themes"></div>
+      <div class="label"><h2>布局</h2><button id="status"><i data-i="sliders"></i>状态数据</button></div>
+      <div class="layouts" id="layouts"></div>
+    </div>
+    <div id="changes" aria-live="polite"></div>
+  </div>
+  <div id="compose">
+    <div class="label"><h2>局部修改</h2><button id="help"><i data-i="prompt"></i>指令示例</button></div>
+    <div id="tips"></div>
+    <form id="command">
+      <textarea id="prompt" rows="2" placeholder="描述要调整的地方…" maxlength="220" aria-label="修改指令"></textarea>
+      <div class="bottom"><span id="scope">一次调整一处，可撤回</span><button class="gold" id="send" type="submit" aria-label="应用修改" title="应用修改 (Enter)"><i data-i="wand"></i>应用</button></div>
+    </form>
+  </div>
+</aside>
+</main>
+<button id="mobileedit" class="gold"><i data-i="spark"></i>编辑画面</button>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dlghead"><h2 id="dialogTitle"></h2><button aria-label="关闭" id="close"><i data-i="close"></i></button></div><div id="dlgbody"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="engine.js"></script><script src="studio.js"></script>
+</body>
+</html>
